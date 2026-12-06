@@ -5,8 +5,33 @@
  */
 import React, { memo, useRef } from 'react';
 import { Classes, Dialog, HTMLTable } from '@blueprintjs/core';
+import { ArtifactFile } from 'types/ArtifactFile';
 import { ArtifactVersion } from 'types/ArtifactVersion';
 import { CopyButton } from 'app/components/common/CopyButton';
+
+/**
+ * The object key of a file with a storage path override
+ * (`<folder>/<storage_path>`). Files without one are stored at the path
+ * derived from their URI; that key is worked out by the collector, so it isn't
+ * repeated here.
+ */
+const StoredAs = ({
+  file,
+  processor,
+}: {
+  file: ArtifactFile;
+  processor: string;
+}) => {
+  if (!file.storage_path) {
+    return <span className={Classes.TEXT_MUTED}>Path from source URI</span>;
+  }
+  const key = `${file.folder || processor}/${file.storage_path}`;
+  return (
+    <>
+      {key} <CopyButton value={key} label="storage key" />
+    </>
+  );
+};
 
 interface Props {
   artifactId: string;
@@ -40,6 +65,7 @@ export const ArtifactFileInspector = memo(
                 <th>Type</th>
                 <th>Source URI</th>
                 <th>Storage folder</th>
+                <th>Stored as</th>
               </tr>
             </thead>
             <tbody>
@@ -61,6 +87,9 @@ export const ArtifactFileInspector = memo(
                     ) : (
                       file.folder
                     )}
+                  </td>
+                  <td style={{ overflowWrap: 'anywhere' }}>
+                    <StoredAs file={file} processor={processor} />
                   </td>
                 </tr>
               ))}
