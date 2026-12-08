@@ -56,7 +56,7 @@ export const ARTIFACT_ACTIONS = defineActions({
     label: 'Force collect',
     intent: Intent.NONE,
     description:
-      'Only on direct-collect processors. Immediately retries downloading versions that failed or are stuck.',
+      'Only on direct-collect processors. Downloads the artifact again, even if it is already stored, for example to refresh a moving tag such as “latest” on a container image. Scheduled re-tracks never do this.',
   },
   delete: {
     icon: 'trash',
